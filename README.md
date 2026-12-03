@@ -237,7 +237,7 @@ b) Trang web thứ 2
 ### 1.1. Thiết kế luồng xử lý (Flow) và thuật toán
 Dịch vụ Backend API được xây dựng trên nền tảng Node-RED (cổng nội bộ `1880`) sử dụng tổ hợp 03 node tiêu chuẩn:<br>
 * **`http in:`** tiếp nhận yêu cầu  
-* **`function:`** thực thi thuật toán (tính điểm trung bình và phân loại học lực tự động) 
+* **`function:`** thực thi thuật toán (thao tác ví và tra cứu số dư) 
 * **`http response`** đóng gói dữ liệu JSON và phản hồi về Client.
 
 ![alt text](images/image-12.png)
@@ -373,11 +373,11 @@ Quy trình xử lý dữ liệu tại phía trình duyệt (Client) diễn ra th
   * **Vùng hiển thị kết quả:** Khung thông báo trạng thái trích xuất giá trị `data.msg` từ Server và khung mã nguồn định dạng chuỗi JSON bằng `JSON.stringify(data, null, 2)`.
 
 ### 3.3. Tích hợp giao diện tra cứu trên Website 2
-* **Tổ chức thành phần giao diện:
+* **Tổ chức thành phần giao diện:**
 
-  * **Khung thông tin ví điện tử (wallet-box): Hiển thị nổi bật số dư khả dụng và dòng trạng thái kèm mốc thời gian đồng bộ thực tế được định dạng theo chuẩn Việt Nam (vi-VN).
+  * **Khung thông tin ví điện tử (wallet-box):** Hiển thị nổi bật số dư khả dụng và dòng trạng thái kèm mốc thời gian đồng bộ thực tế được định dạng theo chuẩn Việt Nam (vi-VN).
 
-  * **Cơ chế tự động hóa: Gán hàm traCuuVi cho sự kiện window.onload để tự động nạp số dư (5000 VNĐ) ngay khi người dùng mở trang, đồng thời cung cấp nút làm mới số dư ví để truy vấn lại bất kỳ lúc nào.
+  * **Cơ chế tự động hóa:** Gán hàm traCuuVi cho sự kiện window.onload để tự động nạp số dư (5000 VNĐ) ngay khi người dùng mở trang, đồng thời cung cấp nút làm mới số dư ví để truy vấn lại bất kỳ lúc nào.
 
 ## 4. Kiểm thử kết quả
 a) Trang web thứ nhất
