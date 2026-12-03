@@ -52,10 +52,12 @@ Hệ thống được đóng gói và khởi chạy đồng thời gồm **05 d�
 * **`cloudflared`:** Thành phần kết nối Cloudflare Tunnel, thiết lập kênh truyền mã hóa chiều đi (outbound) từ máy chủ nội bộ lên Cloudflare Edge mà không cần IP tĩnh hay cấu hình Port Forwarding trên router.
 <br>
 ### Chuẩn bị tên miền thực tế
-* Tạo tunnel
+Tạo tunnel
 ![alt text](images/image-4.png)
+
 ![alt text](images/image-3.png)
-* Copy lấy token và thay vào trong file docker-compose.yml
+Copy lấy token và thay vào trong file docker-compose.yml
+
 ### Mã nguồn tệp cấu hình `docker-compose.yml` định nghĩa thông số
 ```yaml
 services:
@@ -431,4 +433,5 @@ Toàn bộ hệ thống gồm 02 Website độc lập (`https://longweb1.longhn0
 ## Push  mã nguồn dự án, tệp cấu hình, tài liệu Markdown và thư mục ảnh lên GitHub
 1. Khởi tạo Git
 ![alt text](images/image-18.png)
-2. Đóng gói và đẩy lên github cá nhân: 
+2. Đóng gói và đẩy lên github cá nhân: https://github.com/LongHN555/Hoang_Nhat_Long_BTweb
+![alt text](images/image-19.png)
