@@ -17,7 +17,7 @@
 | **Họ và tên sinh viên** | Hoàng Nhất Long |
 | **Mã sinh viên** | K235480106046 |
 | **Lớp** | K59KTP.K01 |
-| **Tên học phần** | Lập trình Web |
+| **Tên học phần** | Phát triển ứng dụng trên nền web |
 | **Tên thư mục gốc** | Hoang_Nhat_Long_BTweb |
 | **Kho lưu trữ GitHub (Public)** | https://github.com/LongHN555/Hoang_Nhat_Long_BTweb |
 | **Tên miền Website 1 (Thực tế)** | https://longweb1.longhn055.id.vn/`|
@@ -51,7 +51,7 @@ Hệ thống được đóng gói và khởi chạy đồng thời gồm **05 d�
 * **`mariadb`:** Là hệ quản trị cơ sở dữ liệu quan hệ (RDBMS) lưu trữ dữ liệu bền vững thông qua cơ chế Docker Volume.
 * **`phpmyadmin`:** Ứng dụng web hỗ trợ quản trị, truy vấn và kiểm tra cấu trúc bảng dữ liệu của mariadb trực quan trên trình duyệt.
 * **`cloudflared`:** Thành phần kết nối Cloudflare Tunnel, thiết lập kênh truyền mã hóa chiều đi (outbound) từ máy chủ nội bộ lên Cloudflare Edge mà không cần IP tĩnh hay cấu hình Port Forwarding trên router.
-<br>
+
 ### Chuẩn bị tên miền thực tế
 Tạo tunnel
 
