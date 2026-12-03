@@ -39,6 +39,7 @@
 
 * **Cài đặt Docker Desktop:**
   ![alt text](images/image-2.png)
+
   Phiên bản 29.8.0
   ![alt text](images/image-1.png)
 ---
@@ -53,9 +54,11 @@ Hệ thống được đóng gói và khởi chạy đồng thời gồm **05 d�
 <br>
 ### Chuẩn bị tên miền thực tế
 Tạo tunnel
+
 ![alt text](images/image-4.png)
 
 ![alt text](images/image-3.png)
+
 Copy lấy token và thay vào trong file docker-compose.yml
 
 ### Mã nguồn tệp cấu hình `docker-compose.yml` định nghĩa thông số
@@ -242,8 +245,10 @@ Dịch vụ Backend API được xây dựng trên nền tảng Node-RED (cổng
 ### 1.2 Triển khai `http in`
 web thứ nhất
 ![alt text](images/image-13.png)
+
 web thứ 2
 ![alt text](images/image-17.png)
+
 ### 1.3 Mã nguồn thuật toán trong node `function`
 a) trong function của web thứ nhất
 ```javascript
@@ -429,9 +434,12 @@ Qua việc hoàn thiện bài tập nói riêng và toàn bộ bài tập lớn 
 
 Toàn bộ hệ thống gồm 02 Website độc lập (`https://longweb1.longhn055.id.vn` và `https://longweb2.longhn055.id.vn`) tích hợp 02 dịch vụ RESTful API (`/api/long` và `/api/sodu`) trên nền tảng hạ tầng Docker – Nginx – Node-RED – MariaDB – Cloudflare Tunnel đã được triển khai, vận hành ổn định qua giao thức bảo mật HTTPS và đáp ứng được các yêu cầu kỹ thuật của học phần "Phát triển ứng dụng trên nền Web".
 
+<div style="page-break-after: always;"></div>
+
 # Phụ lục
 ## Push  mã nguồn dự án, tệp cấu hình, tài liệu Markdown và thư mục ảnh lên GitHub
 1. Khởi tạo Git
 ![alt text](images/image-18.png)
+
 2. Đóng gói và đẩy lên github cá nhân: https://github.com/LongHN555/Hoang_Nhat_Long_BTweb
 ![alt text](images/image-19.png)
