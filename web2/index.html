@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Website 2 - Tra Cứu Số Dư Ví</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef7f2; margin: 0; padding: 30px; display: flex; justify-content: center; }
+        .card { background: #fff; padding: 30px 35px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #198754; width: 100%; max-width: 600px; }
+        h1 { color: #198754; margin-top: 0; font-size: 22px; text-align: center; }
+        .info { background: #f8f9fa; padding: 16px 20px; border-radius: 8px; border-left: 4px solid #198754; line-height: 1.8; margin-bottom: 20px; }
+        .wallet-box { background: #e8f5e9; border: 1px solid #c3e6cb; padding: 22px; border-radius: 10px; text-align: center; margin-bottom: 18px; }
+        .wallet-label { font-size: 14px; color: #155724; text-transform: uppercase; font-weight: bold; }
+        .wallet-amount { font-size: 34px; font-weight: bold; color: #dc3545; margin: 10px 0; }
+        .wallet-time { font-size: 13px; color: #555; font-style: italic; }
+        button { width: 100%; background: #198754; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #146c43; }
+        pre { background: #212529; color: #f8f9fa; padding: 14px; border-radius: 8px; font-size: 13px; overflow-x: auto; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>WEBSITE 2 - TRA CỨU SỐ DƯ VÍ</h1>
+
+        <div class="info">
+            <div><strong>Họ và tên:</strong> Hoàng Nhất Long</div>
+            <div><strong>Mã sinh viên:</strong> K235480106046</div>
+            <div><strong>Lớp:</strong> K59KTP.K01</div>
+            <div><strong>Học phần:</strong> Lập trình Web</div>
+        </div>
+
+        <div class="wallet-box">
+            <div class="wallet-label">Số tiền hiện có trong ví</div>
+            <div class="wallet-amount" id="so-du">Đang tải...</div>
+            <div class="wallet-time" id="thoi-gian">Đang đồng bộ dữ liệu từ máy chủ...</div>
+        </div>
+
+        <button onclick="traCuuVi()">Làm mới số dư ví</button>
+        <pre id="json-raw">{ "status": "Đang kết nối API..." }</pre>
+    </div>
+
+    <script>
+        async function traCuuVi() {
+            const soDuEl = document.getElementById("so-du");
+            const timeEl = document.getElementById("thoi-gian");
+            const jsonEl = document.getElementById("json-raw");
+
+            try {
+                const response = await fetch("/api/sodu");
+                const data = await response.json();
+
+                if (data.ok === 1) {
+                    soDuEl.textContent = data.thong_tin.so_du;
+                    timeEl.textContent = `${data.msg} (${new Date().toLocaleTimeString('vi-VN')} - ${new Date().toLocaleDateString('vi-VN')})`;
+                    jsonEl.textContent = JSON.stringify(data, null, 2);
+                }
+            } catch (error) {
+                soDuEl.textContent = "Lỗi kết nối";
+                timeEl.textContent = error.message;
+            }
+        }
+
+        window.onload = traCuuVi;
+    </script>
+</body>
+</html>

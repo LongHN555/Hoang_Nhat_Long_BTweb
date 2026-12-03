@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Website 1 - Ví Cá Nhân & Tương Tác API</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 30px; display: flex; justify-content: center; }
+        .card { background: #fff; padding: 30px 35px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #0066cc; width: 100%; max-width: 650px; }
+        h1 { color: #0066cc; margin-top: 0; font-size: 22px; text-align: center; }
+        .profile { background: #f8f9fa; padding: 16px 20px; border-radius: 8px; border-left: 4px solid #0066cc; line-height: 1.8; margin-bottom: 20px; }
+        .btn-group { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+        button { border: none; padding: 12px 20px; border-radius: 8px; color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-rut { background: #dc3545; }
+        .btn-rut:hover { background: #bb2d3b; }
+        .btn-gui { background: #0d6efd; }
+        .btn-gui:hover { background: #0b5ed7; }
+        .btn-kiem { background: #198754; }
+        .btn-kiem:hover { background: #157347; }
+        .result-box { background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; padding: 16px; border-radius: 8px; text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+        pre { background: #212529; color: #f8f9fa; padding: 14px; border-radius: 8px; font-size: 13px; overflow-x: auto; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>WEBSITE 1 - HỆ THỐNG VÍ CÁ NHÂN</h1>
+
+        <div class="profile">
+            <div><strong>Họ và tên:</strong> Hoàng Nhất Long</div>
+            <div><strong>Mã sinh viên:</strong> K235480106046</div>
+            <div><strong>Lớp:</strong> K59KTP.K01</div>
+            <div><strong>Học phần:</strong> Lập trình Web</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-rut" onclick="goiAPI('rut')">1. Rút tiền</button>
+            <button class="btn-gui" onclick="goiAPI('gui')">2. Gửi tiền</button>
+            <button class="btn-kiem" onclick="goiAPI('kiem')">3. Kiếm tiền</button>
+        </div>
+
+        <div class="result-box" id="thong-bao">Chọn một chức năng phía trên để gửi yêu cầu tới API...</div>
+        <pre id="json-raw">{ "status": "Sẵn sàng nhận thao tác" }</pre>
+    </div>
+
+    <script>
+        async function goiAPI(action) {
+            const msgBox = document.getElementById("thong-bao");
+            const jsonBox = document.getElementById("json-raw");
+
+            try {
+                const response = await fetch(`/api/long?action=${action}`);
+                const data = await response.json();
+
+                if (data.ok === 1) {
+                    msgBox.textContent = `Phản hồi từ Server: "${data.msg}"`;
+                    jsonBox.textContent = JSON.stringify(data, null, 2);
+                }
+            } catch (error) {
+                msgBox.textContent = "Lỗi kết nối API: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
